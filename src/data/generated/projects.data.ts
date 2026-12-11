@@ -426,7 +426,7 @@ export const projectRecords: Project[] = [
     ],
   },
   {
-    slug: "hadiahm-ad",
+    slug: "portfolio",
     ref: "U9",
     title: "hadiahm.ad",
     tagline: "This website",
@@ -553,7 +553,7 @@ export const order: Record<Lens, string[]> = {
     "kintsugi",
     "analog-audio",
     "gene-expression",
-    "hadiahm-ad",
+    "portfolio",
   ],
   hw: [
     "neural-frequency",
@@ -565,7 +565,7 @@ export const order: Record<Lens, string[]> = {
     "jiko",
     "kintsugi",
     "gene-expression",
-    "hadiahm-ad",
+    "portfolio",
   ],
   sw: [
     "roominate",
@@ -575,7 +575,7 @@ export const order: Record<Lens, string[]> = {
     "neural-frequency",
     "gesture-wand",
     "gene-expression",
-    "hadiahm-ad",
+    "portfolio",
     "wafer-cleaner",
     "analog-audio",
   ],
