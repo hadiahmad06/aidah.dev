@@ -57,6 +57,9 @@ export const projectRecords: Project[] = [
       "Samples are bundled into 135-byte frames every 8 ms, leaving a 0.5 ms guardband over BLE's 7.5 ms floor to absorb radio-side lag.",
       "The UART/BLE link runs AES-128-CCM at 230,400 baud with hardware flow control, and the 9-register command interface was migrated to meet NIST SP 800-38C.",
       "A 30-byte, 50 Hz packet protocol to cut BLE power draw.",
+      "13 Verilog modules (about 2,200 lines) cover SPI acquisition from a TI ADS1299 24-bit biopotential ADC, filtering, band power, adaptive filtering, a 32-bit phase-accumulator NCO with 0.023 Hz resolution across 4–40 Hz, DAC control and UART.",
+      "The EEG band-pass filters are Kaiser-window designs generated in Python/SciPy, which writes the Q1.15 Verilog coefficient files and a quantised frequency-response plot.",
+      "Netlist generation fails the build if any part other than an isolator connects patient ground to digital ground.",
     ],
     result: [
       "32 FIR filters across 8 channels run in real time on one FPGA.",
@@ -69,7 +72,7 @@ export const projectRecords: Project[] = [
     ref: "U2",
     title: "Roominate",
     tagline: "Campus study-room finder",
-    context: "0-1 Startup Hackathon",
+    context: "0-1 Startup Hackathon · team of 3",
     period: "September 2026 · 72 hours",
     primary: "sw",
     domains: ["sw"],
@@ -78,7 +81,7 @@ export const projectRecords: Project[] = [
     metrics: [
       { value: "574", label: "rooms across 73 UMN buildings" },
       { value: "72 h", label: "from nothing to iOS, Android and web" },
-      { value: "140+", label: "automated tests across engine, scraper and schema" },
+      { value: "340+", label: "automated tests across engine, scraper and schema" },
     ],
     chain: ["25Live", "Python ETL", "Postgres", "On-device engine", "App"],
     diagram: {
@@ -116,8 +119,8 @@ export const projectRecords: Project[] = [
     ],
     result: [
       "574 rooms in 73 buildings, ranked by walking time and by how long each room stays free.",
-      "One React Native and TypeScript codebase ships to iOS, Android and the web, localized into 11 languages.",
-      "140+ automated tests (Jest, unittest, SQL) cover the availability engine, the scraper and the schema.",
+      "One React Native and TypeScript codebase ships to iOS, Android and the web, localized into 12 languages.",
+      "340+ automated tests (242 Jest, 98 Python unittest, 3 SQL suites) cover the availability engine, the scraper and the schema.",
     ],
   },
   {
@@ -165,6 +168,7 @@ export const projectRecords: Project[] = [
       "A custom half-bridge driver built from high- and low-side N-channel MOSFETs, simulated in SPICE and laid out in KiCad.",
       "Three 60 W bolt-clamped transducers bonded at 90 mm (19λ/4) spacing, which disrupts standing-wave patterns and evens out cavitation across the working volume.",
       "An IPA vapor-drying stage that displaces water at the meniscus while the wafer cassette is withdrawn.",
+      "Bootstrapped high-side gate drive from an IR2110, verified in simulation: 11.77 V across the bootstrap capacitor and no shoot-through.",
     ],
     result: [
       "In progress: the driver and a welded 316L stainless steel tank (20 × 30 × 20 cm).",
@@ -177,11 +181,11 @@ export const projectRecords: Project[] = [
     title: "PlanUMN",
     tagline: "Graduation planner for University of Minnesota students",
     context: "Partner project",
-    period: "May 2025 – August 2025",
+    period: "April 2025 – Present",
     primary: "sw",
     domains: ["sw"],
     link: { href: "https://planu.mn", label: "planu.mn" },
-    stack: ["React", "TypeScript", "Next.js", "Supabase", "REST APIs"],
+    stack: ["React", "TypeScript", "Next.js", "Supabase", "REST APIs", "Cloudflare Workers", "Cloudflare D1"],
     metrics: [
       { value: "80+", label: "UMN students using it before release" },
       { value: "1 PDF", label: "transcript import fills in every completed course" },
@@ -218,10 +222,13 @@ export const projectRecords: Project[] = [
       "A transcript import parses an unofficial UMN transcript PDF and fills in every completed course.",
       "A drag-and-drop schedule builder with autocomplete search, backed by REST APIs for fuzzy search and quick course info.",
       "Plans live in Supabase behind user authentication, row-level security and server-side permission checks; course data is served from SQLite on the server.",
+      "A requirements engine normalizes and evaluates CourseDog requirement trees for all 451 UMN programs (4,087 rules) with no unhandled rule conditions.",
+      "The catalog runs on Cloudflare D1 in production and on local SQLite in development, behind one query layer that keeps every query within D1's limits.",
     ],
     result: [
       "Used by more than 80 students before release.",
       "Plans are stored in the cloud and can be shared by link.",
+      "The second version is live at planu.mn on Cloudflare Workers.",
     ],
     video: { src: "/media/planumn.mp4", poster: "/media/planumn.jpg" },
   },
@@ -231,7 +238,7 @@ export const projectRecords: Project[] = [
     title: "Jiko",
     tagline: "AI reminder system with behaviour modeling",
     context: "Personal project",
-    period: "January 2026 – May 2026",
+    period: "October 2025 – Present",
     primary: "sw",
     domains: ["sw"],
     link: { href: "https://jiko.life", label: "jiko.life" },
@@ -274,11 +281,13 @@ export const projectRecords: Project[] = [
       "A Node.js backend on AWS EC2 with Express REST APIs, scheduled cron jobs and trigger evaluation pipelines weighs usage against homework, exams and papers due on Canvas.",
       "Reminders go out as SMS through Twilio, and a personalized chatbot trained on my own text history is built in.",
       "S3, PostgreSQL and DynamoDB handle persistent storage and TTL data pruning, with an adjustable sensitivity setting for how readily it intervenes.",
+      "A JSON-defined rules engine with about 25 composable condition types and 11 actions, evaluated fail-closed, drives 10 parameterised trigger presets, including PostGIS geofence arrive and leave.",
     ],
     result: [
       "A trigger-to-action engine that sends personalized reminders based on usage and workload.",
       "A working macOS menu-bar tracker and iOS app that detect active apps in real time, and automatic SMS dispatch when a distraction threshold is crossed.",
       "Weekly reports on screen time and app usage trends, with Jest unit and integration tests across the trigger pipelines.",
+      "The backend is deployed and jiko.life is live.",
     ],
   },
   {
@@ -371,6 +380,7 @@ export const projectRecords: Project[] = [
       "A Python NLP pipeline processes scraped Twitter data with SentenceTransformers and Pandas.",
       "An LLM classifies the severity of each event by prompting, and locations are extracted from the text itself.",
       "A Next.js front end plots the result on a Google Maps heat map, alongside reports submitted by users.",
+      "I designed the DynamoDB schema, partitioned by geohash with timestamp-ordered sort keys so a region's posts come back newest-first in one query, and built the auth API (signup, login, token refresh) and the zod-validated ingest endpoint for user reports.",
     ],
     result: [
       "A full pipeline, from scraping to classification to geolocation, built in 22 hours.",
@@ -469,6 +479,7 @@ export const projectRecords: Project[] = [
       "Every project is one typed record: metrics, a signal path, a block diagram and a short case study.",
       "The same records render under three lenses, each at its own URL, so a hardware-focused résumé can link straight to the hardware view.",
       "Block diagrams are drawn as SVG from the data, in a horizontal layout on wide screens and a vertical one on phones.",
+      "Project content lives in a separate repository as YAML records, validated and exported to TypeScript, so every fact is edited in one place.",
     ],
     result: [
       "All ten projects sit in one grid, each with its headline number.",
