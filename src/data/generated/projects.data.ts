@@ -550,6 +550,66 @@ export const projectRecords: Project[] = [
       "In progress: recording real gestures. The only model so far is trained on synthetic data, so no accuracy figure yet. Light bulb control is not built.",
     ],
   },
+  {
+    slug: "doppler-geolocator",
+    ref: "U11",
+    title: "Doppler Geolocator",
+    tagline: "Locating a microphone from one aircraft flyover, on the GPU",
+    context: "Group course project · EE 5351 · EE 5521",
+    period: "December 2026",
+    primary: "sw",
+    domains: ["sw", "hw"],
+    stack: ["C++17", "CUDA", "cuFFT", "OpenMP", "CMake", "Python"],
+    metrics: [
+      { value: "15", label: "CUDA kernels, from naive to a fused score-and-reduce kernel" },
+      { value: "5.69×", label: "end-to-end speedup with OpenMP over one thread, 41 × 41 grid" },
+      { value: "< 141 m", label: "location error at −15 dB SNR, from a single flyover" },
+    ],
+    chain: ["Recording", "STFT", "Doppler field", "f0 × shift sweep", "Peak"],
+    diagram: {
+      caption: "From one flyover to a location",
+      nodes: [
+        { id: "wav", col: 0, row: 0, label: "Recording", sub: "4 kHz mono WAV", kind: "io" },
+        { id: "stft", col: 1, row: 0, label: "Spectrogram", sub: "STFT · cuFFT batched" },
+        { id: "trk", col: 0, row: 1, label: "Flight tracks", sub: "ADS-B-style CSV", kind: "io" },
+        { id: "res", col: 1, row: 1, label: "Track resample", sub: "WGS84 → ENU · 0.1 s" },
+        { id: "dop", col: 2, row: 1, label: "Doppler field", sub: "grid × flight × frame" },
+        { id: "score", col: 3, row: 0, label: "Score sweep", sub: "81 f0 × 11 shifts" },
+        { id: "peak", col: 4, row: 0, label: "Peak search", sub: "warp-shuffle argmax" },
+        { id: "map", col: 5, row: 0, label: "Location + heat map", kind: "io" },
+      ],
+      edges: [
+        { from: "wav", to: "stft" },
+        { from: "trk", to: "res" },
+        { from: "res", to: "dop" },
+        { from: "stft", to: "score" },
+        { from: "dop", to: "score" },
+        { from: "score", to: "peak" },
+        { from: "peak", to: "map" },
+      ],
+    },
+    problem: [
+      "A propeller plane's engine tone shifts in pitch as it passes overhead, and the exact shape of that shift depends on where the listener stands. Given one recording and the plane's public flight track, where was the microphone?",
+    ],
+    constraint: [
+      "Answering it means testing every point on a ground grid against every candidate engine frequency and timing offset: millions of Doppler predictions per flight.",
+      "The Doppler field for one flight is about 190 MB at default settings, so memory traffic matters as much as arithmetic.",
+      "It is a parallel-programming course project, so every speedup has to be measured against an equivalent CPU result.",
+    ],
+    decision: [
+      "Every stage has a CPU and a GPU implementation behind matching signatures, and one shared __host__ __device__ physics header is the reference both must reproduce.",
+      "I wrote 15 CUDA kernels as a progression (naive, constant memory, texture, shared-block reduction, fused), so each version isolates one bottleneck.",
+      "The fused kernel computes Doppler ratios in shared memory and scores them in place, so the 190 MB field never touches global memory.",
+      "Deterministic tie-breaking keeps sequential CPU, OpenMP and every GPU variant on the same best point; equivalence tests enforce it.",
+      "Mirror-image ambiguity is handled explicitly with a second peak at least 1 km away, and jets are filtered out by type code.",
+      "The FFT, WAV reader and CSV parser are written in the repo; the only GPU dependency is cuFFT.",
+    ],
+    result: [
+      "Locates the microphone to within 141 m, inside one 200 m grid cell, at −15 dB SNR on synthetic flyovers.",
+      "OpenMP runs the full pipeline 5.69× faster than one thread (6,865 ms to 1,207 ms) on a 41 × 41 grid with 3 flights.",
+      "A benchmark harness times every CPU, GPU and hybrid combination stage by stage, and refuses to report one stage's speedup as the whole pipeline's.",
+    ],
+  },
 ];
 
 // Tile order per lens; the first two positions get the large tiles
@@ -559,6 +619,7 @@ export const order: Record<Lens, string[]> = {
     "roominate",
     "gesture-wand",
     "planumn",
+    "doppler-geolocator",
     "wafer-cleaner",
     "jiko",
     "kintsugi",
@@ -569,6 +630,7 @@ export const order: Record<Lens, string[]> = {
   hw: [
     "neural-frequency",
     "gesture-wand",
+    "doppler-geolocator",
     "wafer-cleaner",
     "analog-audio",
     "roominate",
@@ -581,6 +643,7 @@ export const order: Record<Lens, string[]> = {
   sw: [
     "roominate",
     "planumn",
+    "doppler-geolocator",
     "jiko",
     "kintsugi",
     "neural-frequency",
