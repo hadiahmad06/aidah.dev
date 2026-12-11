@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "aidah-dev",
+  "name": "portfolio-worker",
   "compatibility_date": "2026-09-01",
   // wrangler does not build on its own; without this, deploy fails on a fresh checkout because ./out is missing
   "build": {
