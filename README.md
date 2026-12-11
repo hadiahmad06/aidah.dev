@@ -1,4 +1,4 @@
-# aidah.dev
+# hadiahm.ad
 
 Personal site of Hadi Ahmad, EE + CS at the University of Minnesota: projects, case studies and a one-page datasheet.
 
@@ -17,7 +17,7 @@ Then open http://localhost:3000.
 
 Everything on the site is rendered from `src/data/`:
 
-- `projects.ts`: projects, metrics, block diagrams and case studies
+- `projects.ts`: the project type and lens helpers. The project content itself is generated into `generated/projects.data.ts` by the `portfolio-ledger` repo; edit it there
 - `profile.ts`: hero, education, experience, skills, contact and search metadata
 - `datasheet.ts`: the characteristics table on the datasheet
 

@@ -23,7 +23,7 @@ const ROW = "border-t border-rule py-2.5 print:py-0.5";
 export default function DatasheetPage() {
   const ordering = [
     ...contacts.filter((contact) => orderingSignals.includes(contact.signal)),
-    { signal: "Web", value: "aidah.dev", href: site.url },
+    { signal: "Web", value: "hadiahm.ad", href: site.url },
   ];
 
   return (

@@ -8,7 +8,7 @@ export const LENSES: Record<Lens, { label: string; short: string; href: string }
 
 export const site = {
   name: "Hadi Ahmad",
-  url: "https://aidah.dev",
+  url: "https://hadiahm.ad",
   resume: "/resume.pdf",
   email: "hadiahmadv@gmail.com",
   xHandle: "@aidahdev",
@@ -217,5 +217,5 @@ export const contacts: Contact[] = [
   { signal: "X", value: "x.com/aidahdev", href: "https://x.com/aidahdev", profile: true },
   { signal: "Instagram", value: "instagram.com/aidahdev", href: "https://instagram.com/aidahdev", profile: true },
   { signal: "Résumé", value: "resume.pdf", href: "/resume.pdf" },
-  { signal: "Datasheet", value: "aidah.dev/datasheet", href: "/datasheet", internal: true },
+  { signal: "Datasheet", value: "hadiahm.ad/datasheet", href: "/datasheet", internal: true },
 ];
